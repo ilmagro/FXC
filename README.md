@@ -3,8 +3,8 @@
 Formalisation of **Featherweight XC (FXC)**, the core calculus of the **eXchange Calculus (XC)**, in **Agda**.
 
 > **Reference Paper:**
-> Giorgio Audrito, Roberto Casadei, Ferruccio Damiani, Guido Salvaneschi, Mirko Viroli.
-> *The eXchange Calculus (XC): A functional programming language design for distributed collective systems*.
+> Giorgio Audrito, Roberto Casadei, Ferruccio Damiani, Guido Salvaneschi, Mirko Viroli.\
+> *The eXchange Calculus (XC): A functional programming language design for distributed collective systems*.\
 > Journal of Systems and Software, Vol. 210, 2024. [DOI: 10.1016/j.jss.2024.111976](https://doi.org/10.1016/j.jss.2024.111976)
 
 ---
@@ -13,7 +13,8 @@ Formalisation of **Featherweight XC (FXC)**, the core calculus of the **eXchange
 
 * **Agda** (tested on version `2.8.0.2`)
 
-All modules compile with `--cubical-compatible --safe`. Some modules require `-WnoUnsupportedIndexedMatch`.
+All modules compile with `--cubical-compatible --safe`.\
+Some modules require `-WnoUnsupportedIndexedMatch`.
 
 To compile the entire formalisation at once:
 
