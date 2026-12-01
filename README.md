@@ -48,7 +48,7 @@ Note: agda-stdlib is not required.
   - [ ] Determinism of Big-Step Operational Device Semantics
   - [ ] Value-tree typing (Fig. 10)
   - [ ] Type Preservation (Theorem 1)
-  - [ ] Round Determinism (Theorem 4), without divergence**
+  - [ ] Round Determinism (Theorem 4), without divergence
 - [ ] **Denotational Network Semantics (Section 4.3, Defs 1-3)**
   - [ ] Augmented event structures
   - [ ] Properties of Def. 3
