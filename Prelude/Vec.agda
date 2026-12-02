@@ -1,5 +1,6 @@
 {-# OPTIONS --cubical-compatible --safe #-}
 
+open import Prelude.List.Base
 open import Prelude.Nat
 
 module Prelude.Vec where
@@ -10,8 +11,6 @@ data Vec {𝑎} (A : Set 𝑎) : ℕ → Set 𝑎 where
   _∷_ : ∀ {n} → A → Vec A n → Vec A (suc n)
 
 -- Vec → List conversion
-
-open import Prelude.List.Base
 
 toList : ∀ {a} {A : Set a} {n : ℕ} → Vec A n → List A
 toList []       = []
