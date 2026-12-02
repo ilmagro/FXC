@@ -36,9 +36,10 @@ v-event = 1
 v-n : ExampleVar
 v-n = 2
 
-{- def gossipEver(event) {
-     exchange(False, (n) => retsend nfold(or, n, self(n) or event
-   }
+{-
+    def gossipEver(event) {
+      exchange(False, (n) => retsend nfold(or, n, self(n) or event))
+    }
 -}
 
 gossipEver : Expr → Expr
