@@ -1,8 +1,8 @@
 {-# OPTIONS --cubical-compatible --safe #-}
 
 open import Agda.Primitive
-open import Prelude.Nat
 open import Prelude.Logic
+open import Prelude.Nat
 open import Prelude.Vec
 
 module Syntax.Base {𝑐 𝑑 𝑜 𝑠 𝑣} (Constructor : Set 𝑐)

@@ -1,7 +1,7 @@
 {-# OPTIONS --cubical-compatible --safe #-}
 
-open import Prelude.Logic
 open import Prelude.Equality
+open import Prelude.Logic
 
 module Prelude.Dec where
 
