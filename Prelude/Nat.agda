@@ -1,7 +1,6 @@
 {-# OPTIONS --cubical-compatible --safe #-}
 {-# OPTIONS -WnoUnsupportedIndexedMatch #-}
 
-open import Agda.Builtin.Equality
 open import Prelude.Dec
 open import Prelude.Equality
 open import Prelude.List
