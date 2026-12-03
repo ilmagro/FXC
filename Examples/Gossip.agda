@@ -13,8 +13,8 @@ module Examples.Gossip where
 data ExampleConstructor : Set where
   False True : ExampleConstructor
 
-data ExampleDeviceId : Set where
-  δ₀ δ₁ : ExampleDeviceId
+data ExampleDevice : Set where
+  δ₀ δ₁ : ExampleDevice
 
 data ExampleOperator : Set where
   or pair : ExampleOperator
@@ -25,7 +25,7 @@ data ExampleSensor : Set where
 ExampleVar : Set
 ExampleVar = ℕ
 
-open import Syntax ExampleConstructor ExampleDeviceId ExampleOperator ExampleSensor ExampleVar freshℕ freshℕ-∉
+open import Syntax ExampleConstructor ExampleDevice ExampleOperator ExampleSensor ExampleVar freshℕ freshℕ-∉
 
 v-gossipEver : ExampleVar
 v-gossipEver = 0

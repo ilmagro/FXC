@@ -11,13 +11,13 @@ open import Prelude.Vec
 
 module Syntax.Closed {𝑐 𝑑 𝑜 𝑠 𝑣}
                      (Constructor : Set 𝑐)
-                     (DeviceId    : Set 𝑑)
+                     (Device      : Set 𝑑)
                      (Operator    : Set 𝑜)
                      (Sensor      : Set 𝑠)
                      (Var         : Set 𝑣)
                      ⦃ _          : DecEq Var ⦄ where
 
-open import Syntax.Base Constructor DeviceId Operator Sensor Var
+open import Syntax.Base Constructor Device Operator Sensor Var
 
 mutual
   FV : Expr → List Var

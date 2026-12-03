@@ -7,7 +7,7 @@ open import Prelude.Vec
 
 module Syntax.Base {𝑐 𝑑 𝑜 𝑠 𝑣}
                    (Constructor : Set 𝑐)
-                   (DeviceId    : Set 𝑑)
+                   (Device      : Set 𝑑)
                    (Operator    : Set 𝑜)
                    (Sensor      : Set 𝑠)
                    (Var         : Set 𝑣) where
@@ -41,7 +41,7 @@ mutual
     field
       l    : Literal -- local value
       {n}  : ℕ
-      nbrs : Vec (DeviceId × Literal) n -- neighbour field value
+      nbrs : Vec (Device × Literal) n -- neighbour field value
 
   data Expr : Set (𝑐 ⊔ 𝑑 ⊔ 𝑜 ⊔ 𝑠 ⊔ 𝑣) where
     `_       : Var → Expr

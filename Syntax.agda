@@ -7,7 +7,7 @@ open import Prelude.Logic
 
 module Syntax {𝑐 𝑑 𝑜 𝑠 𝑣}
               (Constructor : Set 𝑐)
-              (DeviceId    : Set 𝑑)
+              (Device      : Set 𝑑)
               (Operator    : Set 𝑜)
               (Sensor      : Set 𝑠)
               (Var         : Set 𝑣)
@@ -15,6 +15,6 @@ module Syntax {𝑐 𝑑 𝑜 𝑠 𝑣}
               (fresh-∉     : ∀ xs → ¬ (fresh xs ∈ xs))
               ⦃ _          : DecEq Var ⦄ where
 
-open import Syntax.Base   Constructor DeviceId Operator Sensor Var public
-open import Syntax.Closed Constructor DeviceId Operator Sensor Var public
-open import Syntax.Sugar  Constructor DeviceId Operator Sensor Var fresh fresh-∉ public
+open import Syntax.Base   Constructor Device Operator Sensor Var public
+open import Syntax.Closed Constructor Device Operator Sensor Var public
+open import Syntax.Sugar  Constructor Device Operator Sensor Var fresh fresh-∉ public
