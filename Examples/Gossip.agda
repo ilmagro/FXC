@@ -1,10 +1,7 @@
 {-# OPTIONS --cubical-compatible --safe #-}
 
-open import Agda.Builtin.Equality
-open import Prelude.Dec
 open import Prelude.Equality
 open import Prelude.List
-open import Prelude.Logic
 open import Prelude.Nat
 open import Prelude.Vec
 
