@@ -5,11 +5,12 @@ open import Prelude.Logic
 open import Prelude.Nat
 open import Prelude.Vec
 
-module Syntax.Base {𝑐 𝑑 𝑜 𝑠 𝑣} (Constructor : Set 𝑐)
-                               (DeviceId : Set 𝑑)
-                               (Operator : Set 𝑜)
-                               (Sensor   : Set 𝑠)
-                               (Var      : Set 𝑣) where
+module Syntax.Base {𝑐 𝑑 𝑜 𝑠 𝑣}
+                   (Constructor : Set 𝑐)
+                   (DeviceId    : Set 𝑑)
+                   (Operator    : Set 𝑜)
+                   (Sensor      : Set 𝑠)
+                   (Var         : Set 𝑣) where
 
 data Builtin : Set (𝑜 ⊔ 𝑠) where
   op         : Operator → Builtin -- not in Fig. 6
