@@ -39,8 +39,8 @@ if e then e⊤ else e⊥ = let thunk⊤  = [] ⇒ e⊤
                        in chosen ∙ []
 
 ⇒-closed : ∀ {Γ n} {xs : Vec Var n} {e} →
-              Γ ⊢ (xs ⇒ e) closed →
-              (toList xs ++ Γ) ⊢ e closed
+             Γ ⊢ (xs ⇒ e) closed →
+             (toList xs ++ Γ) ⊢ e closed
 ⇒-closed {xs = xs} {e} p = FV→closed λ {z} z∈FVe → case z ∈? toList xs of λ where
                              (yes z∈xs) → ∈-++ˡ z∈xs
                              (no  z∉xs) → ∈-++ʳ (closed→FV p (∈-∖⁺ {ys = fresh (FV e) ∷ toList xs}
@@ -56,19 +56,19 @@ if e then e⊤ else e⊥ = let thunk⊤  = [] ⇒ e⊤
 
 def-closed : ∀ {Γ n} {x : Var} {xs : Vec Var n} {e e'} →
                Γ ⊢ (def x ⦅ xs ⦆ e ⨾ e') closed →
-               ((x ∷ toList xs ++ Γ) ⊢ e closed) × ((x ∷ Γ) ⊢ e' closed)
+               (x ∷ toList xs ++ Γ) ⊢ e closed × (x ∷ Γ) ⊢ e' closed
 def-closed (c-val (c-fun pe) pe') = pe , pe'
 
 def-closed⁺ : ∀ {Γ n} {x : Var} {xs : Vec Var n} {e e'} →
                 (x ∷ toList xs ++ Γ) ⊢ e closed →
                 (x ∷ Γ) ⊢ e' closed →
-                (Γ ⊢ (def x ⦅ xs ⦆ e ⨾ e') closed)
+                Γ ⊢ (def x ⦅ xs ⦆ e ⨾ e') closed
 def-closed⁺ pe pe' = c-val (c-fun pe) pe'
 
 if-closed : ∀ {Γ e e⊤ e⊥} →
               Γ ⊢ (if e then e⊤ else e⊥) closed →
-              (Γ ⊢ e closed) × ((Γ ⊢ e⊤ closed) × (Γ ⊢ e⊥ closed))
-if-closed (c-app (c-app _ (pe ∷ p⊤ ∷ p⊥ ∷ [])) []) = pe , (⇒-closed p⊤ , ⇒-closed p⊥)
+              Γ ⊢ e closed × Γ ⊢ e⊤ closed × Γ ⊢ e⊥ closed
+if-closed (c-app (c-app _ (pe ∷ p⊤ ∷ p⊥ ∷ [])) []) = (pe , ⇒-closed p⊤) , ⇒-closed p⊥
 
 if-closed⁺ : ∀ {Γ e e⊤ e⊥} →
                Γ ⊢ e closed →
