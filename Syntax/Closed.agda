@@ -6,7 +6,6 @@ open import Prelude.Dec
 open import Prelude.Equality
 open import Prelude.List
 open import Prelude.Logic
-open import Prelude.Nat
 open import Prelude.Vec
 
 module Syntax.Closed {𝑐 𝑑 𝑜 𝑠 𝑣}
