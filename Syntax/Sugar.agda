@@ -2,8 +2,6 @@
 {-# OPTIONS -WnoUnsupportedIndexedMatch #-}
 
 open import Agda.Primitive
-open import Agda.Builtin.Equality
-open import Agda.Builtin.Nat renaming (Nat to ℕ)
 open import Prelude.Dec
 open import Prelude.List
 open import Prelude.Logic
