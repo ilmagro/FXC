@@ -3,4 +3,4 @@
 module Everything where
 
 open import Examples public
-open import Syntax public
+open import Syntax   public

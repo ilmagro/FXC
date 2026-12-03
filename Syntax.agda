@@ -15,6 +15,6 @@ module Syntax {𝑐 𝑑 𝑜 𝑠 𝑣}
               (fresh-∉     : ∀ xs → ¬ (fresh xs ∈ xs))
               ⦃ _          : DecEq Var ⦄ where
 
-open import Syntax.Base   Constructor Device Operator Sensor Var public
-open import Syntax.Closed Constructor Device Operator Sensor Var public
+open import Syntax.Base   Constructor Device Operator Sensor Var               public
+open import Syntax.Closed Constructor Device Operator Sensor Var               public
 open import Syntax.Sugar  Constructor Device Operator Sensor Var fresh fresh-∉ public
