@@ -107,7 +107,7 @@ mutual
   FV→closed {e = val x ≐ e ⨾ e'}  p = c-val (FV→closed λ q → p (∈-++ˡ q))
                                             (FV→closed λ {x'} q → case x' ≟ x of λ where
                                                                     (yes refl) → here
-                                                                    (no x'≡x)  → there (p (∈-++ʳ (∈-remove⁺ q x'≡x))))
+                                                                    (no x'≢x)  → there (p (∈-++ʳ (∈-remove⁺ q x'≢x))))
   FV→closed {e = l _}            p  = c-literal
   FV→closed {e = w _}            p  = c-nvalue
 
