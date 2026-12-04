@@ -81,9 +81,9 @@ mutual
                                           (λ t → t)
                                           (∈-++ (closed→FV p x∈FVe))
   closed→FV (c-app p ps) q    = ⊎-elim (closed→FV p) (closed→FV-vec ps) (∈-++ q)
-  closed→FV (c-val p s)  q    = ⊎-elim (closed→FV p)
+  closed→FV (c-val p p') q    = ⊎-elim (closed→FV p)
                                        (λ r → let (x∈FVe' , x≢x') = ∈-remove r
-                                              in case closed→FV s x∈FVe' of λ where
+                                              in case closed→FV p' x∈FVe' of λ where
                                                    here      → ⊥-elim (x≢x' refl)
                                                    (there t) → t)
 

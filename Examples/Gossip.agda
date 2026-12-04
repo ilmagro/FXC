@@ -54,7 +54,7 @@ gossipEver body = def v-gossipEver
                       body
 
 gossipProgram : Expr
-gossipProgram = gossipEver (` v-gossipEver ∙ (l (b (sensor buttonPressed)) ∙ [] ∷ []))
+gossipProgram = gossipEver (` v-gossipEver ∙ (l (b (s buttonPressed)) ∙ [] ∷ []))
 
 gossipProgram-FV-empty : FV gossipProgram ≡ []
 gossipProgram-FV-empty = refl

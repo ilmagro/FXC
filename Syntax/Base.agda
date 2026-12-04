@@ -14,7 +14,7 @@ module Syntax.Base {𝑐 𝑑 𝑜 𝑠 𝑣}
 
 data Builtin : Set (𝑜 ⊔ 𝑠) where
   op         : Operator → Builtin -- not in Fig. 6
-  sensor     : Sensor → Builtin
+  s          : Sensor → Builtin
   exchange   : Builtin
   mux        : Builtin -- not in Fig. 6
   nfold      : Builtin
