@@ -11,6 +11,6 @@ data Dec {𝑎} (A : Set 𝑎) : Set 𝑎 where
 
 record DecEq {𝑎} (A : Set 𝑎) : Set 𝑎 where
   field
-    _≟_ : ∀ (x y : A) → Dec (x ≡ y)
+    _≟_ : (x y : A) → Dec (x ≡ y)
 
 open DecEq ⦃ ... ⦄ public

@@ -52,7 +52,7 @@ module _ {𝑎} {A : Set 𝑎} ⦃ _ : DecEq A ⦄ where
   xs ∖ []       = xs
   xs ∖ (y ∷ ys) = remove y (xs ∖ ys)
 
-  _∈?_ : (x : A) (ys : List A) → Dec (x ∈ ys)
+  _∈?_ : ∀ x (ys : List A) → Dec (x ∈ ys)
   _∈?_ x []       = no λ ()
   _∈?_ x (y ∷ ys) with x ≟ y
   ... | yes refl = yes here
@@ -62,14 +62,14 @@ module _ {𝑎} {A : Set 𝑎} ⦃ _ : DecEq A ⦄ where
                             here         → x≢y refl
                             (there x∈ys) → x∉ys x∈ys
 
-  ∈-remove : ∀ {x y : A} {xs : List A} → x ∈ remove y xs → x ∈ xs × ¬ (x ≡ y)
+  ∈-remove : ∀ {x y} {xs : List A} → x ∈ remove y xs → x ∈ xs × ¬ (x ≡ y)
   ∈-remove {y = y} {xs = x' ∷ xs} p with y ≟ x'
   ... | yes _ = let (x∈xs , x≢y) = ∈-remove p in there x∈xs , x≢y
   ... | no  y≢x' with p
   ...     | here    = here , λ x'≡y → y≢x' (sym x'≡y)
   ...     | there q = let (x∈xs , x≢y) = ∈-remove q in there x∈xs , x≢y
 
-  ∈-remove⁺ : ∀ {x y : A} {xs : List A} → x ∈ xs → ¬ (x ≡ y) → x ∈ remove y xs
+  ∈-remove⁺ : ∀ {x y} {xs : List A} → x ∈ xs → ¬ (x ≡ y) → x ∈ remove y xs
   ∈-remove⁺ {x = x} {y = y}               here          x≢y with y ≟ x
   ... | yes y≡x = ⊥-elim (x≢y (sym y≡x))
   ... | no  _   = here
@@ -77,7 +77,7 @@ module _ {𝑎} {A : Set 𝑎} ⦃ _ : DecEq A ⦄ where
   ... | yes _   = ∈-remove⁺ x∈xs x≢y
   ... | no  _   = there (∈-remove⁺ x∈xs x≢y)
 
-  ∈-∖ : ∀ {x : A} {xs ys : List A} → x ∈ (xs ∖ ys) → (x ∈ xs) × ¬ (x ∈ ys)
+  ∈-∖ : ∀ {x} {xs ys : List A} → x ∈ (xs ∖ ys) → (x ∈ xs) × ¬ (x ∈ ys)
   ∈-∖ {ys = []}     p = p , λ ()
   ∈-∖ {ys = y ∷ ys} p = let (x∈xs∖ys , x≢y)  = ∈-remove p
                             (x∈xs    , x∉ys) = ∈-∖ x∈xs∖ys
@@ -85,7 +85,7 @@ module _ {𝑎} {A : Set 𝑎} ⦃ _ : DecEq A ⦄ where
                                     here         → x≢y refl
                                     (there x∈ys) → x∉ys x∈ys
 
-  ∈-∖⁺ : ∀ {x : A} {xs ys : List A} → x ∈ xs → ¬ (x ∈ ys) → x ∈ (xs ∖ ys)
+  ∈-∖⁺ : ∀ {x} {xs ys : List A} → x ∈ xs → ¬ (x ∈ ys) → x ∈ (xs ∖ ys)
   ∈-∖⁺ {ys = []}     x∈xs _ = x∈xs
   ∈-∖⁺ {ys = y ∷ ys} x∈xs p = ∈-remove⁺ (∈-∖⁺ x∈xs (λ x∈ys → p (there x∈ys)))
                                         λ where
