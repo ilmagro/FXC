@@ -12,6 +12,6 @@ data Vec {𝑎} (A : Set 𝑎) : ℕ → Set 𝑎 where
 
 -- Vec → List conversion
 
-toList : ∀ {a} {A : Set a} {n : ℕ} → Vec A n → List A
+toList : ∀ {𝑎} {A : Set 𝑎} {n : ℕ} → Vec A n → List A
 toList []       = []
 toList (x ∷ xs) = x ∷ toList xs
