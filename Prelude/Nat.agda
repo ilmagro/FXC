@@ -31,7 +31,7 @@ data _≤_ : ℕ → ℕ → Set where
 ≤-refl zero    = z≤n
 ≤-refl (suc n) = s≤s (≤-refl n)
 
-≤-trans : ∀ {a b c} → a ≤ b → b ≤ c → a ≤ c
+≤-trans : ∀ {m n p} → m ≤ n → n ≤ p → m ≤ p
 ≤-trans z≤n     _       = z≤n
 ≤-trans (s≤s p) (s≤s q) = s≤s (≤-trans p q)
 
