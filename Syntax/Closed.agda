@@ -20,7 +20,7 @@ open import Syntax.Base Constructor Device Operator Sensor Var
 
 mutual
   FV : Expr → List Var
-  FV (` x)            = x ∷ []
+  FV (` x)            = [ x ]
   FV (fun x₀ ⦅ xs ⦆ e) = FV e ∖ (x₀ ∷ toList xs)
   FV (e₀ ∙ es)        = FV e₀ ++ FV-vec es -- follow paper naming convention or agda naming convention ?
   FV (val x ≐ e ⨾ e') = FV e ++ (FV e' ∖ [ x ]) -- ditto
@@ -75,21 +75,21 @@ mutual
 mutual
 
   closed→FV : ∀ {Γ e} → Γ ⊢ e closed → FV e ⊆ Γ
-  closed→FV (c-var p)   here = p
-  closed→FV (c-fun p)   q    = let (x∈FVe , r) = ∈-∖ q
-                               in ⊎-elim (λ t → ⊥-elim (r t))
-                                         (λ t → t)
-                                         (∈-++ (closed→FV p x∈FVe))
-  closed→FV (c-app p ps) q   = ⊎-elim (closed→FV p) (closed→FV-vec ps) (∈-++ q)
-  closed→FV (c-val p s) q    = ⊎-elim (closed→FV p)
-                                      (λ r → let (x∈FVe' , x≢x') = ∈-remove r
-                                             in case closed→FV s x∈FVe' of λ where
-                                                  here      → ⊥-elim (x≢x' refl)
-                                                  (there t) → t)
+  closed→FV (c-var p)    here = p
+  closed→FV (c-fun p)    q    = let (x∈FVe , r) = ∈-∖ q
+                                in ⊎-elim (λ t → ⊥-elim (r t))
+                                          (λ t → t)
+                                          (∈-++ (closed→FV p x∈FVe))
+  closed→FV (c-app p ps) q    = ⊎-elim (closed→FV p) (closed→FV-vec ps) (∈-++ q)
+  closed→FV (c-val p s)  q    = ⊎-elim (closed→FV p)
+                                       (λ r → let (x∈FVe' , x≢x') = ∈-remove r
+                                              in case closed→FV s x∈FVe' of λ where
+                                                   here      → ⊥-elim (x≢x' refl)
+                                                   (there t) → t)
 
-                                      (∈-++ q)
-  closed→FV c-literal   ()
-  closed→FV c-nvalue    ()
+                                       (∈-++ q)
+  closed→FV c-literal    ()
+  closed→FV c-nvalue     ()
 
   closed→FV-vec : ∀ {Γ n} {es : Vec Expr n} → All (Γ ⊢_closed) (toList es) → FV-vec es ⊆ Γ
   closed→FV-vec {es = []}     []       ()
